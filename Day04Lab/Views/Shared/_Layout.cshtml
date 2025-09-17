@@ -1,0 +1,42 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Admin</title>
+
+    <!-- Google Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/admin-lte/css/bootstrap.min.css" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/lib/admin-lte/css/all.min.css" />
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="~/lib/admin-lte/css/adminlte.min.css" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="hold-transition sidebar-mini">
+    <div class="wrapper">
+
+        @await Html.PartialAsync("_Header")
+        @await Html.PartialAsync("_SideBar")
+
+        <!-- Nội dung chính -->
+        <div class="content-wrapper p-3">
+            @RenderBody()
+
+        </div>
+
+        @await Html.PartialAsync("_Footer")
+
+    </div>
+
+    @await Html.PartialAsync("_Scrip")
+    @await RenderSectionAsync("Scrip", required: false)
+</body>
+</html>
